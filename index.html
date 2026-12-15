@@ -348,9 +348,9 @@
                 <div class="lg:col-span-3">
                     <div class="p-8 bg-zinc-900/50 border border-white/5 rounded-sm shadow-2xl space-y-8">
                         <div class="flex flex-col md:flex-row gap-8 items-center md:items-start">
-                            <div class="w-full md:w-48 aspect-square overflow-hidden bg-black border border-white/10 rounded-sm flex-shrink-0">
+                            <a id="track-artwork-link" href="https://music.apple.com/us/album/integrated-counterpoint-ep/1640563197" target="_blank" rel="noopener noreferrer" class="block w-full md:w-48 aspect-square overflow-hidden bg-black border border-white/10 hover:border-amber-500/50 rounded-sm flex-shrink-0 transition-colors">
                                 <img id="track-artwork" src="Integrated Counterpoint alt 3.jpg" alt="Track Artwork" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 cursor-pointer">
-                            </div>
+                            </a>
                             <div class="flex-grow w-full space-y-8">
                                 <div class="flex items-center justify-between">
                                     <div class="flex items-center gap-6">
@@ -644,14 +644,16 @@
         const audioPlayer = document.getElementById('main-audio-player');
         const trackTitleDisplay = document.getElementById('current-track-title');
         const trackArtwork = document.getElementById('track-artwork');
+        const trackArtworkLink = document.getElementById('track-artwork-link');
         const tracks = [
-            { src: 'IntegratedCounterpoint1master.m4a', title: 'Integrated Counterpoint One', img: 'Integrated Counterpoint alt 3.jpg' },
-            { src: 'General Interest Meeting cd baby.mp3', title: 'General Interest Meeting', img: 'Baby Blues blue.jpg' }
+            { src: 'IntegratedCounterpoint1master.m4a', title: 'Integrated Counterpoint One', img: 'Integrated Counterpoint alt 3.jpg', appleUrl: 'https://music.apple.com/us/album/integrated-counterpoint-ep/1640563197' },
+            { src: 'General Interest Meeting cd baby.mp3', title: 'General Interest Meeting', img: 'Baby Blues blue.jpg', appleUrl: 'https://music.apple.com/us/album/baby-blues/1639452457' }
         ];
         let currentTrackIndex = 0;
         function updatePlayerUI() {
             const track = tracks[currentTrackIndex];
             trackTitleDisplay.innerText = track.title;
+            trackArtworkLink.href = track.appleUrl;
             trackArtwork.style.opacity = '0';
             setTimeout(() => { trackArtwork.src = track.img; trackArtwork.style.opacity = '1'; }, 300);
             document.querySelectorAll('.playlist-item').forEach((item, idx) => {
